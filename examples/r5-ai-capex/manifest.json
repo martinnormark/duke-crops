@@ -1,0 +1,351 @@
+{
+ "preset": "topic",
+ "tickers": [
+  "MSFT",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "ORCL"
+ ],
+ "forms": [
+  "10-K",
+  "10-Q"
+ ],
+ "topic": "capital expenditure on AI infrastructure and data centers: amounts, purchase commitments, capacity or supply constraints, depreciation and useful-life assumptions, and stated risks of overbuilding",
+ "model": "subq-savant-1.4",
+ "effort": "low",
+ "estimatedTokens": 2255080,
+ "kept": [
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-24-000008",
+   "form": "10-K",
+   "filed": "2024-02-02",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 71246
+  },
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-25-000004",
+   "form": "10-K",
+   "filed": "2025-02-07",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 70512
+  },
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-26-000004",
+   "form": "10-K",
+   "filed": "2026-02-06",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 71311
+  },
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-26-000014",
+   "form": "10-Q",
+   "filed": "2026-04-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 44781
+  },
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-26-000026",
+   "form": "10-Q",
+   "filed": "2026-07-31",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 49106
+  },
+  {
+   "ticker": "AMZN",
+   "accession": "0001018724-26-000040",
+   "form": "10-Q",
+   "filed": "2026-10-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 51467
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-24-000022",
+   "form": "10-K",
+   "filed": "2024-01-31",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 85806
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-25-000014",
+   "form": "10-K",
+   "filed": "2025-02-05",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 88417
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-26-000018",
+   "form": "10-K",
+   "filed": "2026-02-05",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 86905
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-26-000048",
+   "form": "10-Q",
+   "filed": "2026-04-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 38726
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-26-000071",
+   "form": "10-Q",
+   "filed": "2026-07-23",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 51027
+  },
+  {
+   "ticker": "GOOGL",
+   "accession": "0001652044-26-000084",
+   "form": "10-Q",
+   "filed": "2026-10-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 56393
+  },
+  {
+   "ticker": "META",
+   "accession": "0001326801-24-000012",
+   "form": "10-K",
+   "filed": "2024-02-02",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 122174
+  },
+  {
+   "ticker": "META",
+   "accession": "0001326801-25-000017",
+   "form": "10-K",
+   "filed": "2025-01-30",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 125284
+  },
+  {
+   "ticker": "META",
+   "accession": "0001628280-26-003942",
+   "form": "10-K",
+   "filed": "2026-01-29",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 129247
+  },
+  {
+   "ticker": "META",
+   "accession": "0001628280-26-028526",
+   "form": "10-Q",
+   "filed": "2026-04-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 96648
+  },
+  {
+   "ticker": "META",
+   "accession": "0001628280-26-050705",
+   "form": "10-Q",
+   "filed": "2026-07-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 99918
+  },
+  {
+   "ticker": "META",
+   "accession": "0001628280-26-066773",
+   "form": "10-Q",
+   "filed": "2026-10-22",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 104551
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0000950170-24-087843",
+   "form": "10-K",
+   "filed": "2024-07-30",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 88039
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0000950170-25-100235",
+   "form": "10-K",
+   "filed": "2025-07-30",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 77830
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0001193125-26-027207",
+   "form": "10-Q",
+   "filed": "2026-01-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 50075
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0001193125-26-191507",
+   "form": "10-Q",
+   "filed": "2026-04-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 50981
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0001193125-26-323660",
+   "form": "10-K",
+   "filed": "2026-07-29",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 80369
+  },
+  {
+   "ticker": "MSFT",
+   "accession": "0001193125-26-436133",
+   "form": "10-Q",
+   "filed": "2026-10-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 49621
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0000950170-24-075605",
+   "form": "10-K",
+   "filed": "2024-06-20",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 102898
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0000950170-25-087926",
+   "form": "10-K",
+   "filed": "2025-06-18",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 101682
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0001193125-25-315925",
+   "form": "10-Q",
+   "filed": "2025-12-11",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 34868
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0001193125-26-101045",
+   "form": "10-Q",
+   "filed": "2026-03-11",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 40603
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0001193125-26-277521",
+   "form": "10-K",
+   "filed": "2026-06-22",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 103513
+  },
+  {
+   "ticker": "ORCL",
+   "accession": "0001193125-26-389274",
+   "form": "10-Q",
+   "filed": "2026-09-11",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 31082
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,45 @@
+{
+ "call": {
+  "ok": true,
+  "status": 200,
+  "attempts": 1,
+  "busyWaits": 1,
+  "latencyMs": 202998.474,
+  "promptTokens": 1871612,
+  "cachedTokens": 0,
+  "completionTokens": 11667,
+  "reasoningTokens": 7122,
+  "listCostUsd": 0.19299470000000002,
+  "firstTokenMs": 146584.58854199998,
+  "finishReason": "stop"
+ },
+ "quotes": {
+  "total": 30,
+  "found": 23,
+  "wrongFiling": 5,
+  "withEllipsis": 4,
+  "uncited": 4,
+  "missing": [
+   {
+    "accession": "0001018724-26-000040",
+    "quote": "we are changing the useful lives of a subset of our servers and networking equipment, effective January 1, 2025, from six years to five years... These two changes above are due to an increased pace of technology development, particularly in the area of artificial intelligence and machine learning."
+   },
+   {
+    "accession": "0001193125-26-277521",
+    "quote": "we may have over-built"
+   }
+  ]
+ },
+ "terms": {
+  "total": 15,
+  "correct": 14,
+  "wrong": [
+   {
+    "term": "5.5 years",
+    "ticker": "AMZN",
+    "claimed": "absent"
+   }
+  ],
+  "unknownTickers": []
+ }
+}
