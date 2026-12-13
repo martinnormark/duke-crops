@@ -14,10 +14,11 @@
   "finishReason": "stop"
  },
  "quotes": {
-  "total": 18,
-  "found": 17,
-  "wrongFiling": 1,
+  "total": 26,
+  "found": 24,
+  "wrongFiling": 2,
   "withEllipsis": 0,
+  "uncited": 2,
   "missing": []
  },
  "terms": {
