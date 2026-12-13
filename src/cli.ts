@@ -218,7 +218,7 @@ async function main(): Promise<void> {
       `output tokens  ${count(result.completionTokens)} (reasoning ${count(result.reasoningTokens)})`,
       `time           ${(result.latencyMs / 1000).toFixed(0)} s, first token ${((result.firstTokenMs ?? 0) / 1000).toFixed(0)} s, attempts ${result.attempts}`,
       `list price     $${result.listCostUsd.toFixed(3)}`,
-      `quotes         ${quotes.found}/${quotes.total} in the cited filing, ${quotes.wrongFiling} in another filing, ${quotes.missing.length} nowhere, ${quotes.withEllipsis} with ellipsis`,
+      `quotes         ${quotes.found}/${quotes.total} in the cited filing, ${quotes.wrongFiling} in another filing, ${quotes.missing.length} nowhere, ${quotes.withEllipsis} with ellipsis, ${quotes.uncited} not cited`,
       `term claims    ${terms.correct}/${terms.total} confirmed by text search, ${terms.wrong.length} wrong`,
       `answer         ${out}/answer.md`,
     ].join("\n")

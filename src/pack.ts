@@ -103,16 +103,20 @@ export type QuoteCheck = {
   wrongFiling: number;
   /** Quotes with an ellipsis, matched piece by piece (the prompt forbids them). */
   withEllipsis: number;
+  /** Quotes with no accession number after them or on their line: not checked. */
+  uncited: number;
   missing: { accession: string; quote: string }[];
 };
 
-const QUOTE =
-  /"([^"\n]{20,800})"\s*\[(?:[A-Z.-]{1,8}\s+)?(\d{10}-\d{2}-\d{6})\]/g;
+const ACCESSION = /\d{10}-\d{2}-\d{6}/g;
+const CITED = /^\s*\[(?:[A-Z.-]{1,8},?\s+)?(\d{10}-\d{2}-\d{6})\]/;
 const ELLIPSIS = /\.{3,}|\u2026|\[[^\]]*\]/;
 
 /**
- * No model involved: every `"quote" [accession]` in the answer must be text of
- * that filing. Ellipses split a quote into pieces that must each be there.
+ * No model involved: every quote in the answer must be text of the filing it
+ * cites. The citation is `"quote" [accession]`, or, as answers put them in
+ * tables, any accession number on the same line. Ellipses split a quote into
+ * pieces that must each be there.
  */
 export function checkQuotes(
   answer: string,
@@ -126,31 +130,46 @@ export function checkQuotes(
     found: 0,
     wrongFiling: 0,
     withEllipsis: 0,
+    uncited: 0,
     missing: [],
   };
   const flat = answer.replaceAll(/[\u201c\u201d]/g, '"');
-  for (const match of flat.matchAll(QUOTE)) {
-    const quote = match[1] ?? "";
-    const accession = match[2] ?? "";
-    const pieces = quote
-      .split(ELLIPSIS)
-      .map(squash)
-      .filter((p) => p.length >= 12);
-    if (pieces.length === 0) {
-      continue;
-    }
-    check.total++;
-    if (ELLIPSIS.test(quote)) {
-      check.withEllipsis++;
-    }
-    const inText = (text: string | undefined) =>
-      text !== undefined && pieces.every((p) => text.includes(p));
-    if (inText(byAccession.get(accession))) {
-      check.found++;
-    } else if ([...byAccession.values()].some(inText)) {
-      check.wrongFiling++;
-    } else {
-      check.missing.push({ accession, quote });
+  const body = flat.split(/^##+ Term check/im)[0] ?? "";
+  for (const line of body.split("\n")) {
+    const onLine = line.match(ACCESSION) ?? [];
+    // Odd segments are inside double quotation marks.
+    const segments = line.split('"');
+    for (let i = 1; i < segments.length - 1; i += 2) {
+      const quote = segments[i] ?? "";
+      if (quote.length < 20 || quote.length > 800) {
+        continue;
+      }
+      const pieces = quote
+        .split(ELLIPSIS)
+        .map(squash)
+        .filter((p) => p.length >= 12);
+      if (pieces.length === 0) {
+        continue;
+      }
+      const direct = CITED.exec(segments[i + 1] ?? "")?.[1];
+      const cited = direct ? [direct] : onLine;
+      if (cited.length === 0) {
+        check.uncited++;
+        continue;
+      }
+      check.total++;
+      if (ELLIPSIS.test(quote)) {
+        check.withEllipsis++;
+      }
+      const inText = (text: string | undefined) =>
+        text !== undefined && pieces.every((p) => text.includes(p));
+      if (cited.some((accession) => inText(byAccession.get(accession)))) {
+        check.found++;
+      } else if ([...byAccession.values()].some(inText)) {
+        check.wrongFiling++;
+      } else {
+        check.missing.push({ accession: cited[0] ?? "", quote });
+      }
     }
   }
   return check;

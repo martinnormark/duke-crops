@@ -92,3 +92,20 @@ test("budget keeps the newest filings", () => {
   expect(kept.map((f) => f.ref.accession)).toEqual(["2"]);
   expect(dropped.map((f) => f.ref.accession)).toEqual(["1"]);
 });
+
+test("quotes in a table row are checked against the accessions on that row", () => {
+  const filings = [
+    filing("AAA", "0000000001-26-000001", "We expect revenue to grow strongly next year."),
+    filing("BBB", "0000000002-26-000001", "Demand for office space continues to be stagnant."),
+  ];
+  const check = checkQuotes(
+    `| 2026-01-01 | "We expect revenue to grow strongly next year." | 0000000001-26-000001 |
+| growth | "We expect revenue to grow strongly next year." (2026) | "Demand for office space continues to be stagnant." (2026) | 0000000001-26-000001 → 0000000002-26-000001 |
+| 2026-01-01 | "Demand for office space continues to be stagnant." | 0000000001-26-000001 |
+The filing says "We expect revenue to grow strongly next year." somewhere.
+## Term check
+- "a term that is longer than twenty characters" | mention: AAA | absent: BBB`,
+    filings
+  );
+  expect(check).toMatchObject({ total: 4, found: 3, wrongFiling: 1, uncited: 1 });
+});
