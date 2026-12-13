@@ -1,0 +1,51 @@
+{
+ "call": {
+  "ok": true,
+  "status": 200,
+  "attempts": 1,
+  "busyWaits": 1,
+  "latencyMs": 279494.206625,
+  "promptTokens": 2092436,
+  "cachedTokens": 0,
+  "completionTokens": 27555,
+  "reasoningTokens": 20957,
+  "listCostUsd": 0.2230211,
+  "firstTokenMs": 226181.620542,
+  "finishReason": "stop"
+ },
+ "quotes": {
+  "total": 79,
+  "found": 50,
+  "wrongFiling": 24,
+  "withEllipsis": 1,
+  "uncited": 0,
+  "missing": [
+   {
+    "accession": "0000012927-22-000058",
+    "quote": "the 777X does not have a reach-forward loss at June 30, 2022"
+   },
+   {
+    "accession": "0000012927-25-000015",
+    "quote": "Asia, other than China | $8,060"
+   },
+   {
+    "accession": "0000012927-25-000031",
+    "quote": "Earnings from operations | $461"
+   },
+   {
+    "accession": "0001628280-26-026458",
+    "quote": "begin to transition from a production rate of 42 to 47 per month"
+   },
+   {
+    "accession": "0000012927-19-000053",
+    "quote": "Boeing will recognize an impact to earnings when it releases second-quarter 2019 results on July 24"
+   }
+  ]
+ },
+ "terms": {
+  "total": 0,
+  "correct": 0,
+  "wrong": [],
+  "unknownTickers": []
+ }
+}
