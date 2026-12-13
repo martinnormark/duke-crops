@@ -1,0 +1,17 @@
+{
+  "name": "duke-crops",
+  "version": "0.1.0",
+  "description": "Whole sets of SEC filings in one Subquadratic Savant request: histories, risk drift, peer comparisons, each quote checked against the filing.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "duke-crops": "./src/cli.ts" },
+  "scripts": {
+    "start": "bun run ./src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "typescript": "^5.9.0"
+  }
+}
