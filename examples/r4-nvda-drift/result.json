@@ -1,0 +1,30 @@
+{
+ "call": {
+  "ok": true,
+  "status": 200,
+  "attempts": 1,
+  "busyWaits": 13,
+  "latencyMs": 514865.873917,
+  "promptTokens": 1295059,
+  "cachedTokens": 0,
+  "completionTokens": 37854,
+  "reasoningTokens": 35022,
+  "listCostUsd": 0.14843290000000003,
+  "firstTokenMs": 484701.133959,
+  "finishReason": "stop"
+ },
+ "quotes": {
+  "total": 49,
+  "found": 48,
+  "wrongFiling": 1,
+  "withEllipsis": 0,
+  "uncited": 0,
+  "missing": []
+ },
+ "terms": {
+  "total": 0,
+  "correct": 0,
+  "wrong": [],
+  "unknownTickers": []
+ }
+}

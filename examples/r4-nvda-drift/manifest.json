@@ -1,0 +1,368 @@
+{
+ "preset": "risk-drift",
+ "tickers": [
+  "NVDA"
+ ],
+ "forms": [
+  "10-K",
+  "10-Q"
+ ],
+ "model": "subq-savant-1.4",
+ "effort": "low",
+ "estimatedTokens": 1453034,
+ "kept": [
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-19-000023",
+   "form": "10-K",
+   "filed": "2019-02-21",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 71350
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-19-000079",
+   "form": "10-Q",
+   "filed": "2019-05-16",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 23665
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-19-000144",
+   "form": "10-Q",
+   "filed": "2019-08-15",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 24215
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-19-000170",
+   "form": "10-Q",
+   "filed": "2019-11-14",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 26446
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-20-000010",
+   "form": "10-K",
+   "filed": "2020-02-20",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 66329
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-20-000065",
+   "form": "10-Q",
+   "filed": "2020-05-21",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 25546
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-20-000147",
+   "form": "10-Q",
+   "filed": "2020-08-19",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 29985
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-20-000189",
+   "form": "10-Q",
+   "filed": "2020-11-18",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 32306
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-21-000010",
+   "form": "10-K",
+   "filed": "2021-02-26",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 77535
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-21-000064",
+   "form": "10-Q",
+   "filed": "2021-05-26",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 25662
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-21-000131",
+   "form": "10-Q",
+   "filed": "2021-08-20",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 30423
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-21-000163",
+   "form": "10-Q",
+   "filed": "2021-11-22",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 35487
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-22-000036",
+   "form": "10-K",
+   "filed": "2022-03-18",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 78025
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-22-000079",
+   "form": "10-Q",
+   "filed": "2022-05-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 30200
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-22-000147",
+   "form": "10-Q",
+   "filed": "2022-08-31",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 40336
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-22-000166",
+   "form": "10-Q",
+   "filed": "2022-11-18",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 35749
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-23-000017",
+   "form": "10-K",
+   "filed": "2023-02-24",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 81486
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-23-000093",
+   "form": "10-Q",
+   "filed": "2023-05-26",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 35481
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-23-000175",
+   "form": "10-Q",
+   "filed": "2023-08-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 38183
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-23-000227",
+   "form": "10-Q",
+   "filed": "2023-11-21",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 40313
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-24-000029",
+   "form": "10-K",
+   "filed": "2024-02-21",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 85564
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-24-000124",
+   "form": "10-Q",
+   "filed": "2024-05-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 34425
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-24-000264",
+   "form": "10-Q",
+   "filed": "2024-08-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 36998
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-24-000316",
+   "form": "10-Q",
+   "filed": "2024-11-20",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 35619
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-25-000023",
+   "form": "10-K",
+   "filed": "2025-02-26",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 87671
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-25-000116",
+   "form": "10-Q",
+   "filed": "2025-05-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 33828
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-25-000209",
+   "form": "10-Q",
+   "filed": "2025-08-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 34099
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-25-000230",
+   "form": "10-Q",
+   "filed": "2025-11-19",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 38580
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000021",
+   "form": "10-K",
+   "filed": "2026-02-25",
+   "items": "",
+   "docs": [
+    "10-K"
+   ],
+   "tokens": 85538
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000052",
+   "form": "10-Q",
+   "filed": "2026-05-20",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 34635
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000075",
+   "form": "10-Q",
+   "filed": "2026-08-26",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 37844
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000101",
+   "form": "10-Q",
+   "filed": "2026-12-09",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 59511
+  }
+ ],
+ "dropped": []
+}
