@@ -74,6 +74,11 @@ async function collect(input: {
       });
       const taken = input.per ? listed.refs.slice(0, input.per) : listed.refs;
       refs.push(...taken);
+      if (taken.length === 0) {
+        log(
+          `WARNING ${ticker.toUpperCase()}: no ${form} in range. A ticker follows its current registrant only; a company reorganised under a new filer starts over.`
+        );
+      }
       log(
         `${ticker.toUpperCase()} (${listed.sicDescription}): ${taken.length} of ${listed.refs.length} ${form}, ${taken.at(-1)?.filingDate ?? "-"} to ${taken[0]?.filingDate ?? "-"}`
       );
