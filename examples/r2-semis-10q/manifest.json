@@ -1,0 +1,329 @@
+{
+ "preset": "risk-drift",
+ "tickers": [
+  "NVDA",
+  "AMD",
+  "INTC",
+  "QCOM",
+  "AVGO",
+  "MU",
+  "TXN"
+ ],
+ "forms": [
+  "10-Q"
+ ],
+ "model": "subq-savant-1.4",
+ "effort": "low",
+ "estimatedTokens": 1247447,
+ "kept": [
+  {
+   "ticker": "AMD",
+   "accession": "0000002488-25-000166",
+   "form": "10-Q",
+   "filed": "2025-11-05",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 56333
+  },
+  {
+   "ticker": "AMD",
+   "accession": "0000002488-26-000076",
+   "form": "10-Q",
+   "filed": "2026-05-06",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 54064
+  },
+  {
+   "ticker": "AMD",
+   "accession": "0000002488-26-000123",
+   "form": "10-Q",
+   "filed": "2026-08-05",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 57390
+  },
+  {
+   "ticker": "AMD",
+   "accession": "0000002488-26-000191",
+   "form": "10-Q",
+   "filed": "2026-11-04",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 63607
+  },
+  {
+   "ticker": "AVGO",
+   "accession": "0001730168-25-000098",
+   "form": "10-Q",
+   "filed": "2025-09-10",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 50215
+  },
+  {
+   "ticker": "AVGO",
+   "accession": "0001730168-26-000016",
+   "form": "10-Q",
+   "filed": "2026-03-11",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 45536
+  },
+  {
+   "ticker": "AVGO",
+   "accession": "0001730168-26-000054",
+   "form": "10-Q",
+   "filed": "2026-06-09",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 48035
+  },
+  {
+   "ticker": "AVGO",
+   "accession": "0001730168-26-000080",
+   "form": "10-Q",
+   "filed": "2026-09-10",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 49147
+  },
+  {
+   "ticker": "INTC",
+   "accession": "0000050863-25-000179",
+   "form": "10-Q",
+   "filed": "2025-11-06",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 46442
+  },
+  {
+   "ticker": "INTC",
+   "accession": "0000050863-26-000079",
+   "form": "10-Q",
+   "filed": "2026-04-24",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 37055
+  },
+  {
+   "ticker": "INTC",
+   "accession": "0000050863-26-000157",
+   "form": "10-Q",
+   "filed": "2026-07-24",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 40403
+  },
+  {
+   "ticker": "INTC",
+   "accession": "0000050863-26-000191",
+   "form": "10-Q",
+   "filed": "2026-10-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 44339
+  },
+  {
+   "ticker": "MU",
+   "accession": "0000723125-25-000021",
+   "form": "10-Q",
+   "filed": "2025-06-26",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 52070
+  },
+  {
+   "ticker": "MU",
+   "accession": "0000723125-25-000046",
+   "form": "10-Q",
+   "filed": "2025-12-18",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 49804
+  },
+  {
+   "ticker": "MU",
+   "accession": "0000723125-26-000006",
+   "form": "10-Q",
+   "filed": "2026-03-19",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 51741
+  },
+  {
+   "ticker": "MU",
+   "accession": "0000723125-26-000015",
+   "form": "10-Q",
+   "filed": "2026-06-25",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 52848
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-25-000230",
+   "form": "10-Q",
+   "filed": "2025-11-19",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 38580
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000052",
+   "form": "10-Q",
+   "filed": "2026-05-20",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 34635
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000075",
+   "form": "10-Q",
+   "filed": "2026-08-26",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 37844
+  },
+  {
+   "ticker": "NVDA",
+   "accession": "0001045810-26-000101",
+   "form": "10-Q",
+   "filed": "2026-12-09",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 59511
+  },
+  {
+   "ticker": "QCOM",
+   "accession": "0000804328-25-000045",
+   "form": "10-Q",
+   "filed": "2025-07-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 53373
+  },
+  {
+   "ticker": "QCOM",
+   "accession": "0000804328-26-000017",
+   "form": "10-Q",
+   "filed": "2026-02-04",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 51084
+  },
+  {
+   "ticker": "QCOM",
+   "accession": "0000804328-26-000061",
+   "form": "10-Q",
+   "filed": "2026-04-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 53454
+  },
+  {
+   "ticker": "QCOM",
+   "accession": "0000804328-26-000086",
+   "form": "10-Q",
+   "filed": "2026-07-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 54206
+  },
+  {
+   "ticker": "TXN",
+   "accession": "0000097476-25-000060",
+   "form": "10-Q",
+   "filed": "2025-10-23",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 17469
+  },
+  {
+   "ticker": "TXN",
+   "accession": "0000097476-26-000101",
+   "form": "10-Q",
+   "filed": "2026-04-24",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 14584
+  },
+  {
+   "ticker": "TXN",
+   "accession": "0000097476-26-000152",
+   "form": "10-Q",
+   "filed": "2026-07-24",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 16500
+  },
+  {
+   "ticker": "TXN",
+   "accession": "0000097476-26-000169",
+   "form": "10-Q",
+   "filed": "2026-10-23",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 17178
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,35 @@
+{
+ "call": {
+  "ok": true,
+  "status": 200,
+  "attempts": 1,
+  "busyWaits": 1,
+  "latencyMs": 432467.273,
+  "promptTokens": 1071606,
+  "cachedTokens": 0,
+  "completionTokens": 33357,
+  "reasoningTokens": 28262,
+  "listCostUsd": 0.12383910000000001,
+  "firstTokenMs": 381549.107,
+  "finishReason": "stop"
+ },
+ "quotes": {
+  "total": 69,
+  "found": 64,
+  "wrongFiling": 4,
+  "withEllipsis": 0,
+  "uncited": 0,
+  "missing": [
+   {
+    "accession": "0000002488-26-000123",
+    "quote": "the maximum gross exposure was $4.1 billion from guarantees issued in connection with certain commercial partner data center lease obligations with terms up to 15 years"
+   }
+  ]
+ },
+ "terms": {
+  "total": 49,
+  "correct": 49,
+  "wrong": [],
+  "unknownTickers": []
+ }
+}
