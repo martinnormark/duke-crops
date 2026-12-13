@@ -157,7 +157,7 @@ What these numbers do and do not say:
 - Most of the wrong claims above were ones the quote check had already flagged as "in another filing" or "nowhere". It is a good pointer to where the answer went wrong.
 - A clean term check does not confirm the answer. The model chooses which claims to submit and tends to pick safe ones: the banks run scored 30 of 30 while the wrong GENIUS Act claim was never submitted. In the retailers run it did catch the Costco error.
 - The quote check is lenient in two places. A quote in a table row passes if it is in any filing named on that row. A quote with an ellipsis is matched piece by piece (and counted).
-- It is strict in one: a quote of a table cell, or one with a word dropped from the middle, counts as "nowhere" although the content is in the filing. Of the nine "nowhere" quotes, one was invented.
+- It is strict in one: a quote of a table cell, or one with a word dropped from the middle, counts as "nowhere" although the content is in the filing. Of the nine "nowhere" quotes, most were table cells or rewordings and at least two were the model's own words.
 - Long histories attribute worst: Boeing's 147 filings put 24 of 79 quotes on the wrong filing, about a third of those on the same day's or the neighbouring period's filing.
 
 ## Limits
