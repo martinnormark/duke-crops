@@ -1,0 +1,355 @@
+{
+ "preset": "topic",
+ "tickers": [
+  "WMT",
+  "TGT",
+  "COST",
+  "HD",
+  "LOW",
+  "BBY",
+  "DG",
+  "DLTR",
+  "TJX",
+  "ROST"
+ ],
+ "forms": [
+  "10-Q"
+ ],
+ "topic": "tariffs and trade policy: stated exposure, sourcing countries, price increases, margin impact, mitigation, and what management says it cannot predict",
+ "model": "subq-savant-1.4",
+ "effort": "low",
+ "estimatedTokens": 665897,
+ "kept": [
+  {
+   "ticker": "BBY",
+   "accession": "0000764478-26-000022",
+   "form": "10-Q",
+   "filed": "2026-06-05",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 20085
+  },
+  {
+   "ticker": "BBY",
+   "accession": "0000764478-26-000042",
+   "form": "10-Q",
+   "filed": "2026-09-04",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 22981
+  },
+  {
+   "ticker": "BBY",
+   "accession": "0000764478-26-000049",
+   "form": "10-Q",
+   "filed": "2026-12-02",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 23415
+  },
+  {
+   "ticker": "COST",
+   "accession": "0000909832-25-000169",
+   "form": "10-Q",
+   "filed": "2025-12-17",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 16857
+  },
+  {
+   "ticker": "COST",
+   "accession": "0000909832-26-000029",
+   "form": "10-Q",
+   "filed": "2026-03-11",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 19276
+  },
+  {
+   "ticker": "COST",
+   "accession": "0000909832-26-000051",
+   "form": "10-Q",
+   "filed": "2026-06-03",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 19732
+  },
+  {
+   "ticker": "DG",
+   "accession": "0001104659-26-069205",
+   "form": "10-Q",
+   "filed": "2026-06-02",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 23279
+  },
+  {
+   "ticker": "DG",
+   "accession": "0001104659-26-101932",
+   "form": "10-Q",
+   "filed": "2026-08-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 24608
+  },
+  {
+   "ticker": "DG",
+   "accession": "0001104659-26-134086",
+   "form": "10-Q",
+   "filed": "2026-12-03",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 26239
+  },
+  {
+   "ticker": "DLTR",
+   "accession": "0000935703-26-000065",
+   "form": "10-Q",
+   "filed": "2026-05-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 21514
+  },
+  {
+   "ticker": "DLTR",
+   "accession": "0000935703-26-000109",
+   "form": "10-Q",
+   "filed": "2026-08-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 24917
+  },
+  {
+   "ticker": "DLTR",
+   "accession": "0000935703-26-000137",
+   "form": "10-Q",
+   "filed": "2026-11-24",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 25067
+  },
+  {
+   "ticker": "HD",
+   "accession": "0001628280-26-038247",
+   "form": "10-Q",
+   "filed": "2026-05-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 17109
+  },
+  {
+   "ticker": "HD",
+   "accession": "0001628280-26-058715",
+   "form": "10-Q",
+   "filed": "2026-08-25",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 20016
+  },
+  {
+   "ticker": "HD",
+   "accession": "0001628280-26-075287",
+   "form": "10-Q",
+   "filed": "2026-11-20",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 21119
+  },
+  {
+   "ticker": "LOW",
+   "accession": "0000060667-26-000072",
+   "form": "10-Q",
+   "filed": "2026-05-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 18664
+  },
+  {
+   "ticker": "LOW",
+   "accession": "0000060667-26-000117",
+   "form": "10-Q",
+   "filed": "2026-08-27",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 20953
+  },
+  {
+   "ticker": "LOW",
+   "accession": "0000060667-26-000130",
+   "form": "10-Q",
+   "filed": "2026-11-25",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 20840
+  },
+  {
+   "ticker": "ROST",
+   "accession": "0000745732-26-000032",
+   "form": "10-Q",
+   "filed": "2026-06-02",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 17549
+  },
+  {
+   "ticker": "ROST",
+   "accession": "0000745732-26-000041",
+   "form": "10-Q",
+   "filed": "2026-09-01",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 19886
+  },
+  {
+   "ticker": "ROST",
+   "accession": "0000745732-26-000050",
+   "form": "10-Q",
+   "filed": "2026-12-07",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 20404
+  },
+  {
+   "ticker": "TGT",
+   "accession": "0000027419-26-000022",
+   "form": "10-Q",
+   "filed": "2026-05-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 14697
+  },
+  {
+   "ticker": "TGT",
+   "accession": "0000027419-26-000042",
+   "form": "10-Q",
+   "filed": "2026-08-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 16440
+  },
+  {
+   "ticker": "TGT",
+   "accession": "0000027419-26-000053",
+   "form": "10-Q",
+   "filed": "2026-11-25",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 18021
+  },
+  {
+   "ticker": "TJX",
+   "accession": "0000109198-26-000034",
+   "form": "10-Q",
+   "filed": "2026-05-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 22900
+  },
+  {
+   "ticker": "TJX",
+   "accession": "0000109198-26-000048",
+   "form": "10-Q",
+   "filed": "2026-08-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 26471
+  },
+  {
+   "ticker": "TJX",
+   "accession": "0000109198-26-000062",
+   "form": "10-Q",
+   "filed": "2026-12-01",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 27429
+  },
+  {
+   "ticker": "WMT",
+   "accession": "0000104169-26-000102",
+   "form": "10-Q",
+   "filed": "2026-05-29",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 29448
+  },
+  {
+   "ticker": "WMT",
+   "accession": "0000104169-26-000154",
+   "form": "10-Q",
+   "filed": "2026-08-28",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 32240
+  },
+  {
+   "ticker": "WMT",
+   "accession": "0000104169-26-000174",
+   "form": "10-Q",
+   "filed": "2026-11-30",
+   "items": "",
+   "docs": [
+    "10-Q"
+   ],
+   "tokens": 33741
+  }
+ ],
+ "dropped": []
+}

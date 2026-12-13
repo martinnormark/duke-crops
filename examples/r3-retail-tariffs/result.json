@@ -1,0 +1,46 @@
+{
+ "call": {
+  "ok": true,
+  "status": 200,
+  "attempts": 1,
+  "busyWaits": 4,
+  "latencyMs": 633616.178708,
+  "promptTokens": 649129,
+  "cachedTokens": 0,
+  "completionTokens": 30363,
+  "reasoningTokens": 25238,
+  "listCostUsd": 0.0800944,
+  "firstTokenMs": 553866.9937079999,
+  "finishReason": "stop"
+ },
+ "quotes": {
+  "total": 63,
+  "found": 58,
+  "wrongFiling": 4,
+  "withEllipsis": 1,
+  "uncited": 1,
+  "missing": [
+   {
+    "accession": "0000027419-26-000053",
+    "quote": "we recognized $301 million and $1.3 billion related to IEEPA tariff refunds received during the respective periods as reductions of Cost of Sales."
+   }
+  ]
+ },
+ "terms": {
+  "total": 50,
+  "correct": 48,
+  "wrong": [
+   {
+    "term": "IEEPA",
+    "ticker": "WMT",
+    "claimed": "mention"
+   },
+   {
+    "term": "IEEPA",
+    "ticker": "COST",
+    "claimed": "absent"
+   }
+  ],
+  "unknownTickers": []
+ }
+}
