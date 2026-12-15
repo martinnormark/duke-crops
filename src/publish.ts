@@ -50,23 +50,34 @@ export function publish(run: string, slug: string, root = "docs") {
   );
   writeFileSync(join(dir, file), page);
   if (!existing) archive.push(file);
+  const asset = (name: string) => readFileSync(new URL(name, import.meta.url));
+  let cover = asset("./brokers.webp");
+  let alt = "Two brokers examining an orange";
   const issues = archive
     .sort((a, b) => parseInt(b) - parseInt(a))
     .map((name, i) => {
-      const { headline, deck, section, date, count, tokens } = summary(
-        readFileSync(join(dir, name), "utf8"),
-      );
+      const html = readFileSync(join(dir, name), "utf8");
+      const { headline, deck, section, date, count, tokens } = summary(html);
+      if (i === 0) {
+        // Use the lead issue's own illustration, including when revising a back issue.
+        const image = html.match(
+          /<img [^>]*alt="([^"]*)" src="data:image\/webp;base64,([A-Za-z0-9+/=]+)"/,
+        );
+        if (image?.[2]) {
+          cover = Buffer.from(image[2], "base64");
+          alt = image[1] ?? "";
+        }
+      }
       const heading = i ? "h2" : "h1";
       return `<a href="issues/${name}" class="${i ? "item" : "lead"}">
       <div><div class="label">No. ${name.split("-")[0]} &nbsp; / &nbsp; ${section}</div>
       <${heading}>${headline}</${heading}><p>${deck}</p>
       <small class="metadata"><span>${date}</span> <span>${count}</span> <span>${tokens}</span></small>
       <b class="label">Read issue →</b></div>
-${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers examining an orange">'}
+${i ? "" : `<img src="brokers.webp" width="900" height="600" alt="${alt}">`}
     </a>`;
     });
-  const asset = (name: string) => readFileSync(new URL(name, import.meta.url));
-  writeFileSync(join(root, "brokers.webp"), asset("./brokers.webp"));
+  writeFileSync(join(root, "brokers.webp"), cover);
   writeFileSync(join(root, ".nojekyll"), "");
   writeFileSync(
     join(root, "index.html"),
