@@ -10,6 +10,11 @@ import {
 } from "../src/context";
 
 test("the comparison counts whole windows at the boundaries", () => {
+  for (const tokens of [200000, 200001]) {
+    expect(contextPanel({ analysis: inputSize(tokens, 0) }, [])).toContain(
+      "200,000 tokens (our assumed smart zone for frontier LLMs)",
+    );
+  }
   expect(scale(200000).chunks).toBe(1);
   expect(scale(200001).chunks).toBe(2);
   expect(scale(4000000).label).toBe("100.0% of 4M");

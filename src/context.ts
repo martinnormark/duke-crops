@@ -61,10 +61,11 @@ export function contextPanel({ analysis, editor }: Usage, rows: FilingSize[]) {
   const { label, chunks } = scale(analysis.tokens);
   const sizes = byIssuer(rows);
   const sum = rows.reduce((acc, row) => acc + row.tokens, 0);
+  const zone = `${count(comparisonSize)} tokens (our assumed smart zone for frontier LLMs)`;
   const comparison =
     chunks > 1
-      ? `At 200,000 tokens per window, the same input would need at least <strong>${count(chunks)} parts</strong>.`
-      : "This input also fits in a 200,000-token window.";
+      ? `At ${zone}, the same input would need at least <strong>${count(chunks)} parts</strong>.`
+      : `This input fits within ${zone}.`;
   return `<section class="context" aria-label="Analysis input" data-input="${analysis.tokens}" data-estimated="${analysis.estimated}">
   <div><div class="label">One analysis request</div>
   <strong class="quantity">${describe(analysis)}</strong>
