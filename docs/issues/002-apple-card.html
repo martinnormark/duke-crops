@@ -52,12 +52,15 @@ footer {
   color: var(--accent);
 }
 .strip {
+  flex-wrap: wrap;
+  gap: 6px 12px;
   border-block: 1px solid;
   border-bottom: 4px double;
   padding: 9px 0;
   color: inherit;
   letter-spacing: 0.09em;
 }
+.issue-tokens { color: var(--accent) }
 .strip span:nth-child(2) {
   position: absolute;
   left: 50%;
@@ -325,7 +328,7 @@ footer {
 <body>
 <header><nav style="margin-bottom:10px"><a href="../index.html">← All issues</a></nav>
   <div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
-  <div class="strip label"><span>Tuesday, December 15, 2026</span><span>◆ &nbsp; Duke Crops &nbsp; ◆</span><span>10 SEC filings</span></div>
+  <div class="strip label"><span>Tuesday, December 15, 2026</span><b>10 SEC filings</b><strong class="issue-tokens">2,117,362 analysis input tokens</strong></div>
 </header>
 <main>
 <section class="lead">

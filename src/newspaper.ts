@@ -1,4 +1,4 @@
-import { contextPanel, type Usage } from "./context";
+import { contextPanel, issueTokens, type Usage } from "./context";
 import { readFileSync } from "node:fs";
 import { parseEdition } from "./edition";
 import type { PackedFiling } from "./pack";
@@ -87,7 +87,7 @@ export function newspaper(
 <body>
 <header>
   <div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
-  <div class="strip label"><span>${date}</span><span>◆ &nbsp; Duke Crops &nbsp; ◆</span><span>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</span></div>
+  <div class="strip label"><span>${date}</span><b>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</b><strong class="issue-tokens">${issueTokens(usage)}</strong></div>
 </header>
 <main>
 <section class="lead">

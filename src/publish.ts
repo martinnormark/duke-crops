@@ -1,4 +1,4 @@
-import { describe, meter, scale } from "./context";
+import { describe, issueTokens, meter, scale } from "./context";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,16 +12,20 @@ function summary(html: string) {
       throw new Error("Expected a generated Crop Report newspaper.html");
     return value;
   }
+  const input = {
+    tokens: Number(field(/data-input="(\d+)"/)),
+    estimated: field(/data-estimated="(true|false)"/) === "true",
+  };
   return {
-    input: {
-      tokens: Number(field(/data-input="(\d+)"/)),
-      estimated: field(/data-estimated="(true|false)"/) === "true",
-    },
+    input,
+    tokens:
+      html.match(/class="issue-tokens">([^<]+)</)?.[1] ??
+      issueTokens({ analysis: input }),
     headline: field(/<h1>([^<]+)<\/h1>/),
     deck: field(/<\/h1>\s*<p>([^<]+)<\/p>/),
     section: field(/The lead &nbsp; \/ &nbsp; ([^<]+)</),
     date: field(/class="strip label"><span>([^<]+)</),
-    count: field(/<span>(\d+ SEC filings?)<\/span>/),
+    count: field(/<(?:span|b)>(\d+ SEC filings?)<\//),
   };
 }
 
@@ -49,15 +53,15 @@ export function publish(run: string, slug: string, root = "docs") {
   const issues = archive
     .sort((a, b) => parseInt(b) - parseInt(a))
     .map((name, i) => {
-      const { headline, deck, section, date, count, input } = summary(
+      const { headline, deck, section, date, count, input, tokens } = summary(
         readFileSync(join(dir, name), "utf8"),
       );
       const heading = i ? "h2" : "h1";
       return `<a href="issues/${name}" class="${i ? "item" : "lead"}">
       <div><div class="label">No. ${name.split("-")[0]} &nbsp; / &nbsp; ${section}</div>
       <${heading}>${headline}</${heading}><p>${deck}</p>
-      <small>${date} · ${count}</small>
-      <div class="mini">${describe(input)} · ${Bun.escapeHTML(scale(input.tokens).label)}${meter(input.tokens)}</div>
+      <small class="metadata"><span>${date}</span> <span>${count}</span> <strong>${tokens}</strong></small>
+      <div class="mini">Analysis · ${Bun.escapeHTML(scale(input.tokens).label)}${meter(input.tokens)}</div>
       <b class="label">Read issue →</b></div>
 ${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers examining an orange">'}
     </a>`;
@@ -72,6 +76,9 @@ ${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers ex
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Crop Report — SEC filing comparisons</title>
 <style>${asset("./newspaper.css")}
+.metadata {display:flex;flex-wrap:wrap;gap:2px 14px;overflow:hidden}
+.metadata > * {position:relative}
+.metadata > * + *::before {content:"·";position:absolute;left:-9px}
 .mini {font: bold 13px/1.5 Arial,sans-serif; margin:14px 0 17px}
 .mini .meter {height:8px;margin:6px 0}
 main a {font:inherit;color:inherit;text-decoration:none}

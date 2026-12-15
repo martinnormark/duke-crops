@@ -49,12 +49,15 @@ footer {
   color: var(--accent);
 }
 .strip {
+  flex-wrap: wrap;
+  gap: 6px 12px;
   border-block: 1px solid;
   border-bottom: 4px double;
   padding: 9px 0;
   color: inherit;
   letter-spacing: 0.09em;
 }
+.issue-tokens { color: var(--accent) }
 .strip span:nth-child(2) {
   position: absolute;
   left: 50%;

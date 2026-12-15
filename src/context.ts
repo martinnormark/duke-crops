@@ -25,6 +25,11 @@ export function describe(input: Input) {
   return `${input.estimated ? "≈ " : ""}${count(input.tokens)} input tokens`;
 }
 
+export function issueTokens({ analysis, editor }: Usage) {
+  const input = editor ? totalInput(analysis, editor) : analysis;
+  return `${input.estimated ? "≈ " : ""}${count(input.tokens)} ${editor ? "total" : "analysis"} input tokens`;
+}
+
 export function byIssuer(rows: FilingSize[]) {
   const sums = new Map<string, number>();
   for (const { ticker, tokens } of rows) {
