@@ -1,3 +1,4 @@
+import { contextPanel, type Usage } from "./context";
 import { readFileSync } from "node:fs";
 import { parseEdition } from "./edition";
 import type { PackedFiling } from "./pack";
@@ -45,6 +46,7 @@ export function newspaper(
   content: string,
   filings: PackedFiling[],
   model: string,
+  usage: Usage,
 ) {
   const e = parseEdition(content, filings);
   const byId = new Map(filings.map((f) => [f.ref.accession, f]));
@@ -93,6 +95,7 @@ export function newspaper(
   <h1>${escape(e.headline)}</h1><p>${escape(e.deck)}</p></div>
   <img width="900" height="600" alt="Two brokers examining an orange under a magnifier" src="data:image/webp;base64,${art}">
 </section>
+${contextPanel(usage, filings.map(f => ({ ticker: f.ref.ticker, tokens: f.tokens })))}
 <div class="columns">
 <article>
   <div class="label">From the trading floor</div>

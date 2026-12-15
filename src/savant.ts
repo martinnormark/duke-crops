@@ -1,3 +1,4 @@
+import { estimatePrompt } from "./context";
 /** Subquadratic Savant, OpenAI-style chat completions, streamed. https://docs.subq.ai */
 export const SAVANT_MODEL = process.env.SUBQ_MODEL ?? "subq-savant-1.4";
 /** USD per 1M tokens, list price. */
@@ -17,6 +18,7 @@ export type SavantResult = {
   firstTokenMs?: number;
   content: string;
   finishReason?: string;
+  estimatedPromptTokens: number;
   promptTokens: number;
   cachedTokens: number;
   completionTokens: number;
@@ -74,6 +76,7 @@ export async function savant(input: {
     busyWaits: 0,
     latencyMs: 0,
     content: "",
+    estimatedPromptTokens: estimatePrompt(input.system, input.user),
     promptTokens: 0,
     cachedTokens: 0,
     completionTokens: 0,

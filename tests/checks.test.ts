@@ -112,6 +112,7 @@ The filing says "We expect revenue to grow strongly next year." somewhere.
 });
 
 const id = "0000000001-26-000001";
+const usage = { analysis: {tokens: 123, estimated: false} };
 const copy = {
   section: "Risk",
   headline: "<script>unsafe()</script>",
@@ -135,7 +136,7 @@ test("newspaper escapes copy and counts whole terms in document text", () => {
       ),
       filing("B", "other", "Ai"),
     ],
-    "model",
+    "model", usage,
   );
   expect(omitted).toEqual([]);
   expect(html).toContain("&lt;script&gt;");
@@ -151,12 +152,12 @@ test("wrong-filing quotes are excluded and unknown sources fail closed", () => {
     filing("A", id, "expenses"),
     filing("B", "other", "AI costs rose"),
   ];
-  const { html, omitted } = newspaper(JSON.stringify(copy), filings, "model");
+  const { html, omitted } = newspaper(JSON.stringify(copy), filings, "model", usage);
   expect(omitted).toEqual([id]);
   expect(html).not.toContain("Costs rose");
   expect(html).not.toContain("<table>");
-  expect(() => newspaper(JSON.stringify(copy), [], "model")).toThrow(
+  expect(() => newspaper(JSON.stringify(copy), [], "model", usage)).toThrow(
     "unknown accession",
   );
-  expect(() => newspaper("{}", filings, "model")).toThrow();
+  expect(() => newspaper("{}", filings, "model", usage)).toThrow();
 });

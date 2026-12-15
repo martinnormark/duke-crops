@@ -273,3 +273,48 @@ footer {
     print-color-adjust: exact;
   }
 }
+
+.context {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 8px 4%;
+  padding: 21px 0 16px;
+  border-bottom: 4px double;
+  break-inside: avoid;
+}
+.context small {margin: 6px 0}
+.quantity {
+  display: block;
+  font-size: clamp(24px, 2.45vw, 33px);
+  letter-spacing: -.035em;
+}
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  font: 14px/1.5 Arial, sans-serif;
+}
+.meter {
+  display: block;
+  position: relative;
+  height: 15px;
+  background: #e4dfd1;
+  margin: 10px 0;
+  print-color-adjust: exact;
+}
+.meter i { display: block; height: 100%; background: var(--accent) }
+.meter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 calc(5% - 2px), #f9f6ec calc(5% - 2px) 5%);
+}
+.context details { grid-column: 1 / -1; font-size: 17px }
+.context summary { cursor: pointer; color: var(--accent); font: bold 14px Arial, sans-serif }
+.context details .label { margin-top: 20px }
+.context .bar {max-width: 720px}
+@media (max-width: 760px) {
+  .context { grid-template-columns: 1fr }
+  .scale { font-size: 12px }
+}

@@ -12,7 +12,7 @@ test("the archive keeps stable URLs, leads with new issues and links back home",
     const draft = (title: string) =>
       writeFileSync(
         join(dir, "newspaper.html"),
-        `<header><div class="strip label"><span>Today</span><span>3 SEC filings</span></div></header>
+        `<section data-input="2117362" data-estimated="false"></section><header><div class="strip label"><span>Today</span><span>3 SEC filings</span></div></header>
     <div>The lead &nbsp; / &nbsp; Markets</div><h1>${title}</h1><p>Deck</p>`,
       );
     draft("First");
@@ -24,6 +24,7 @@ test("the archive keeps stable URLs, leads with new issues and links back home",
     expect(publish(dir, "first", site)).toBe(first);
     const index = read("index.html");
     expect(index).toContain("2 issues");
+    expect(index).toContain("2,117,362 input tokens");
     expect(index).toContain("<h1>Second</h1>");
     expect(index).toContain("<h2>Revised &amp; checked</h2>");
     expect(read("issues/001-first.html")).toContain('href="../index.html"');

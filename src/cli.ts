@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { byIssuer, cliContext, count, describe, estimatePrompt, inputSize, scale, totalInput } from "./context";
 import { commission } from "./edition";
 import { newspaper } from "./newspaper";
 import type { FilingRef } from "./edgar";
@@ -31,7 +32,7 @@ Options
   --until DATE   filed on or before YYYY-MM-DD
   --topic TEXT   subject of the topic preset
   --task FILE    replace the preset's question with the text of FILE
-  --budget N     input token budget (default 3000000); oldest filings dropped first
+  --budget N     estimated filing token budget (default 3000000); oldest filings dropped first
   --effort E     low | high | max (default low)
   --newspaper    edit the answer with a second SubQ call into newspaper.html
   --dry-run      fetch and pack only, no model call: sizes in manifest.json
@@ -40,7 +41,7 @@ Options
 Env: SEC_USER_AGENT (contact, SEC requires it), SUBQ_API_KEY.`;
 
 const log = (line: string) => process.stderr.write(`${line}\n`);
-const count = (n: number) => n.toLocaleString("en-US");
+
 
 function effortOf(value: string): "low" | "high" | "max" {
   if (value === "low" || value === "high" || value === "max") {
@@ -155,12 +156,26 @@ async function main(): Promise<void> {
   });
   const { kept, dropped } = fitBudget(packed, Number(values.budget));
   const tokens = kept.reduce((sum, f) => sum + f.tokens, 0);
+  const droppedTokens = dropped.reduce((sum, f) => sum + f.tokens, 0);
+  const issuers = byIssuer(manifestRows(kept));
+  const filingCount = (n: number) => `${count(n)} filing${n === 1 ? "" : "s"}`;
   log(
-    `packed ${kept.length} filings, about ${count(tokens)} tokens (${dropped.length} dropped over budget)`
+    [
+      `filing tokens  estimated before budget: ${count(tokens + droppedTokens)} (${filingCount(packed.length)}, ${scale(tokens + droppedTokens).label})`,
+      `kept           ${count(tokens)} (${filingCount(kept.length)}) · dropped ${count(droppedTokens)} (${filingCount(dropped.length)})`,
+      ...issuers.map(([name, n]) => `  ${name.padEnd(12)} ${count(n)} estimated filing tokens`),
+    ].join("\n")
   );
 
   // Question before and after: it is far from either end in a multi-million token prompt.
   const user = `${task}\n\n<filings>\n${kept.map((f) => f.text).join("\n")}\n</filings>\n\n${task}`;
+  const instructions = system(forms.join(", "), tickers.length);
+  const estimatedPromptTokens = estimatePrompt(instructions, user);
+  if (kept.length) {
+    log(`prompt estimate  ${cliContext(inputSize(0, estimatedPromptTokens))}`);
+  } else {
+    log("No filings fit the budget. No input will be sent.");
+  }
   const who =
     tickers.length <= 4
       ? tickers.join("-").toUpperCase()
@@ -181,6 +196,9 @@ async function main(): Promise<void> {
         model: SAVANT_MODEL,
         effort,
         estimatedTokens: tokens,
+        estimatedRangeTokens: tokens + droppedTokens,
+        estimatedPromptTokens: kept.length ? estimatedPromptTokens : 0,
+        estimatedTokensByIssuer: Object.fromEntries(issuers),
         kept: manifestRows(kept),
         dropped: manifestRows(dropped),
       },
@@ -195,10 +213,11 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (!kept.length) throw new Error("No filings fit --budget. Increase the budget to run the analysis.");
   log(`calling ${SAVANT_MODEL} (effort ${effort})...`);
   let shown = 0;
   const result = await savant({
-    system: system(forms.join(", "), tickers.length),
+    system: instructions,
     user,
     effort,
     onProgress: (chars) => {
@@ -211,6 +230,7 @@ async function main(): Promise<void> {
   process.stderr.write("\n");
   const quotes = checkQuotes(result.content, kept);
   const terms = checkTerms(result.content, kept);
+  const analysis = inputSize(result.promptTokens, estimatedPromptTokens);
   const { content, ...call } = result;
   writeFileSync(path.join(out, "answer.md"), content);
   writeFileSync(
@@ -223,7 +243,7 @@ async function main(): Promise<void> {
   }
   log(
     [
-      `input tokens   ${count(result.promptTokens)} (cached ${count(result.cachedTokens)})`,
+      `analysis       ${cliContext(analysis)} (cached ${count(result.cachedTokens)})`,
       `output tokens  ${count(result.completionTokens)} (reasoning ${count(result.reasoningTokens)})`,
       `time           ${(result.latencyMs / 1000).toFixed(0)} s, first token ${((result.firstTokenMs ?? 0) / 1000).toFixed(0)} s, attempts ${result.attempts}`,
       `list price     $${result.listCostUsd.toFixed(3)}`,
@@ -239,7 +259,10 @@ async function main(): Promise<void> {
     if (!editor.ok) {
       throw new Error(`Newspaper failed (${editor.status}): ${editor.error ?? ""}`);
     }
-    const { html, omitted } = newspaper(draft, kept, SAVANT_MODEL);
+    const editorial = inputSize(editor.promptTokens, editor.estimatedPromptTokens);
+    log(`editor         ${describe(editorial)} (cached ${count(editor.cachedTokens)})`);
+    log(`both requests  ${describe(totalInput(analysis, editorial))}`);
+    const { html, omitted } = newspaper(draft, kept, SAVANT_MODEL, {analysis, editor: editorial});
     writeFileSync(path.join(out, "newspaper.html"), html);
     if (omitted.length) {
       log(`Omitted ledger rows with unmatched quotes: ${omitted.join(", ")}`);

@@ -117,6 +117,25 @@ Each run writes a folder: `manifest.json` (every filing kept or dropped, with it
 
 ## How much context a query needs
 
+Every preset reports estimated filing tokens for the full selection before the
+budget, the retained and dropped totals, and the retained total per issuer.
+The prompt estimate adds the system message, task and filing delimiters.
+Use `--dry-run` to see these sizes without spending tokens. The manifest saves
+`estimatedRangeTokens`, `estimatedTokens` (kept filings), `estimatedTokensByIssuer`
+and `estimatedPromptTokens`.
+
+After a request, the CLI uses the API's input count, including cached tokens
+once. A missing count falls back to an estimate marked ≈. With `--newspaper`,
+the CLI and the issue’s **Input breakdown** show the analysis, editorial input
+and combined total. The first four issues only have recorded analysis counts.
+
+The archive and each issue measure the analysis prompt against a 4,000,000-token
+Savant window. Each division represents 200,000 tokens. For example, the
+[banking issue](https://martinnormark.github.io/duke-crops/issues/002-apple-card.html)
+used 2,117,362 input tokens in one request. A 200,000-token window would need
+at least 11 parts, even before reserving room for answers or repeating instructions.
+The separate editing request uses its own window.
+
 Measured on the runs in [`examples/`](examples) and on dry runs, December 2026. "Actual" is the input token count the API reported; "estimated" is characters / 4, which the tool uses for packing and which ran 2.5% to 17% above actual on periodic reports.
 
 **Per filing**

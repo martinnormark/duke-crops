@@ -1,3 +1,4 @@
+import { describe, meter, scale } from "./context";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,6 +13,10 @@ function summary(html: string) {
     return value;
   }
   return {
+    input: {
+      tokens: Number(field(/data-input="(\d+)"/)),
+      estimated: field(/data-estimated="(true|false)"/) === "true",
+    },
     headline: field(/<h1>([^<]+)<\/h1>/),
     deck: field(/<\/h1>\s*<p>([^<]+)<\/p>/),
     section: field(/The lead &nbsp; \/ &nbsp; ([^<]+)</),
@@ -44,14 +49,16 @@ export function publish(run: string, slug: string, root = "docs") {
   const issues = archive
     .sort((a, b) => parseInt(b) - parseInt(a))
     .map((name, i) => {
-      const { headline, deck, section, date, count } = summary(
+      const { headline, deck, section, date, count, input } = summary(
         readFileSync(join(dir, name), "utf8"),
       );
       const heading = i ? "h2" : "h1";
       return `<a href="issues/${name}" class="${i ? "item" : "lead"}">
       <div><div class="label">No. ${name.split("-")[0]} &nbsp; / &nbsp; ${section}</div>
       <${heading}>${headline}</${heading}><p>${deck}</p>
-      <small>${date} · ${count}</small><b class="label">Read issue →</b></div>
+      <small>${date} · ${count}</small>
+      <div class="mini">${describe(input)} · ${Bun.escapeHTML(scale(input.tokens).label)}${meter(input.tokens)}</div>
+      <b class="label">Read issue →</b></div>
 ${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers examining an orange">'}
     </a>`;
     });
@@ -65,6 +72,8 @@ ${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers ex
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Crop Report — SEC filing comparisons</title>
 <style>${asset("./newspaper.css")}
+.mini {font: bold 13px/1.5 Arial,sans-serif; margin:14px 0 17px}
+.mini .meter {height:8px;margin:6px 0}
 main a {font:inherit;color:inherit;text-decoration:none}
 main a:is(:hover,:focus) :is(h1,h2) {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
 main a:hover,main a:focus {color:inherit}
@@ -88,5 +97,7 @@ main a:hover,main a:focus {color:inherit}
 if (import.meta.main) {
   const [, , run, slug] = process.argv;
   if (!run || !slug) throw new Error("Usage: bun run issue RUN_DIRECTORY SLUG");
-  console.log("Prepared", publish(run, slug), "and docs/index.html");
+  const file = publish(run, slug);
+  console.log("Prepared", file, "and docs/index.html");
+  console.log("Analysis:", describe(summary(readFileSync(file, "utf8")).input));
 }
