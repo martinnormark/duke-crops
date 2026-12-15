@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { splitSubmission } from "../src/edgar";
+import { newspaper } from "../src/newspaper";
 import type { PackedFiling } from "../src/pack";
 import { checkQuotes, checkTerms, fitBudget } from "../src/pack";
 import { htmlToText } from "../src/text";
@@ -108,4 +109,54 @@ The filing says "We expect revenue to grow strongly next year." somewhere.
     filings
   );
   expect(check).toMatchObject({ total: 4, found: 3, wrongFiling: 1, uncited: 1 });
+});
+
+const id = "0000000001-26-000001";
+const copy = {
+  section: "Risk",
+  headline: "<script>unsafe()</script>",
+  deck: "Changes over time",
+  term: "AI",
+  story: [{ title: "Changes", body: "A & B", sources: [id] }],
+  caseFor: "Growth",
+  caseAgainst: "Costs",
+  watch: "Next quarter",
+  ledger: [{ accession: id, finding: "Costs rose", quote: "AI costs rose" }],
+};
+
+test("newspaper escapes copy and counts whole terms in document text", () => {
+  const { html, omitted } = newspaper(
+    JSON.stringify(copy),
+    [
+      filing(
+        "AI",
+        id,
+        '<filing company="AI">AI costs rose. Paid for ai.</filing>',
+      ),
+      filing("B", "other", "Ai"),
+    ],
+    "model",
+  );
+  expect(omitted).toEqual([]);
+  expect(html).toContain("&lt;script&gt;");
+  expect(html).not.toContain("<script>");
+  expect(html).toContain("<q>AI costs rose</q>");
+  expect(html).toContain(`/1/${id.replaceAll("-", "")}/${id}-index.html`);
+  expect(html).toContain("<b>2</b>");
+  expect(html).toContain("width:50%");
+});
+
+test("wrong-filing quotes are excluded and unknown sources fail closed", () => {
+  const filings = [
+    filing("A", id, "expenses"),
+    filing("B", "other", "AI costs rose"),
+  ];
+  const { html, omitted } = newspaper(JSON.stringify(copy), filings, "model");
+  expect(omitted).toEqual([id]);
+  expect(html).not.toContain("Costs rose");
+  expect(html).not.toContain("<table>");
+  expect(() => newspaper(JSON.stringify(copy), [], "model")).toThrow(
+    "unknown accession",
+  );
+  expect(() => newspaper("{}", filings, "model")).toThrow();
 });

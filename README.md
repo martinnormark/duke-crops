@@ -176,3 +176,27 @@ bunx tsc --noEmit
 ```
 
 MIT. Built for the [Contextmaxxing Competition](https://subq.ai/contextmax). From the people behind Wall Street Dukes.
+
+## Publish a newspaper
+
+Set `SEC_USER_AGENT` and `SUBQ_API_KEY` as shown in `.env.example`. Add
+`--newspaper` to any preset, for example
+
+```bash
+bun run src/cli.ts peer-risks --tickers AMD,NVDA,INTC --forms 10-K --per 1 --newspaper
+```
+
+Open the run's `newspaper.html` directly or serve it as a static file. The
+illustration and styles are embedded. Only following an SEC link needs a network
+connection. Share just the HTML, keeping the other run files private.
+
+After the usual analysis, a second billed SubQ request edits the comparison and
+filing index into *The Crop Report*. It uses the same model and effort. The
+original answer and checks remain available if editing fails. `editor.json`
+contains the editorial draft and separate usage details. Dry runs skip both calls.
+
+The chart counts a literal phrase in the packed documents by issuer or, for one
+issuer, filing date. It disappears if there are no matches. The renderer rejects
+unknown accessions and drops ledger rows whose quoted text fails normalized
+matching in the cited filing. Review the story, figures, interpretations and
+source attribution before publishing. Text matching alone cannot verify them.

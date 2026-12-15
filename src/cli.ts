@@ -2,6 +2,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { commission } from "./edition";
+import { newspaper } from "./newspaper";
 import type { FilingRef } from "./edgar";
 import { listFilings } from "./edgar";
 import type { PackedFiling } from "./pack";
@@ -31,6 +33,7 @@ Options
   --task FILE    replace the preset's question with the text of FILE
   --budget N     input token budget (default 3000000); oldest filings dropped first
   --effort E     low | high | max (default low)
+  --newspaper    edit the answer with a second SubQ call into newspaper.html
   --dry-run      fetch and pack only, no model call: sizes in manifest.json
   --out DIR      run folder (default runs/<name>-<time>)
 
@@ -115,6 +118,7 @@ async function main(): Promise<void> {
       effort: { type: "string", default: "low" },
       task: { type: "string" },
       out: { type: "string" },
+      newspaper: { type: "boolean", default: false },
       "dry-run": { type: "boolean", default: false },
     },
   });
@@ -228,6 +232,21 @@ async function main(): Promise<void> {
       `answer         ${out}/answer.md`,
     ].join("\n")
   );
+  if (values.newspaper) {
+    log(`editing newspaper with ${SAVANT_MODEL}...`);
+    const { content: draft, ...editor } = await commission(content, kept, effort);
+    writeFileSync(path.join(out, "editor.json"), JSON.stringify({ editor, draft }, null, 2));
+    if (!editor.ok) {
+      throw new Error(`Newspaper failed (${editor.status}): ${editor.error ?? ""}`);
+    }
+    const { html, omitted } = newspaper(draft, kept, SAVANT_MODEL);
+    writeFileSync(path.join(out, "newspaper.html"), html);
+    if (omitted.length) {
+      log(`Omitted ledger rows with unmatched quotes: ${omitted.join(", ")}`);
+    }
+    log(`editor cost    $${editor.listCostUsd.toFixed(3)}
+newspaper      ${out}/newspaper.html`);
+  }
 }
 
 await main();
