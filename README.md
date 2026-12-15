@@ -127,9 +127,9 @@ and `estimatedPromptTokens`.
 After a request, the CLI uses the API's input count, including cached tokens
 once. A missing count falls back to an estimate marked ≈. With `--newspaper`,
 the CLI and the issue’s **Input breakdown** show the analysis, editorial input
-and combined total. The date and filing count on each issue and archive link appear alongside the combined input total. The first four issues only have recorded analysis counts, labeled accordingly.
+and combined total. The date and filing count on each issue and archive link appear alongside the combined input total. The first four issues only have recorded analysis counts.
 
-The archive and each issue measure the analysis prompt against a 4,000,000-token
+The gauge inside each issue measures the analysis prompt against a 4,000,000-token
 Savant window. Each division represents 200,000 tokens. For example, the
 [banking issue](https://martinnormark.github.io/duke-crops/issues/002-apple-card.html) (December 15, 2026 · 10 SEC filings)
 used 2,117,362 input tokens in one request. A 200,000-token window would need

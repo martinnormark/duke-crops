@@ -87,7 +87,7 @@ export function newspaper(
 <body>
 <header>
   <div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
-  <div class="strip label"><span>${date}</span><b>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</b><strong class="issue-tokens">${issueTokens(usage)}</strong></div>
+  <div class="strip label"><span>${date}</span><b>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</b><span class="issue-tokens">${issueTokens(usage)}</span></div>
 </header>
 <main>
 <section class="lead">

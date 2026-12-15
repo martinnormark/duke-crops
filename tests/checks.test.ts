@@ -139,7 +139,7 @@ test("newspaper escapes copy and counts whole terms in document text", () => {
     "model", { ...usage, editor: { tokens: 77, estimated: false } },
   );
   expect(omitted).toEqual([]);
-  expect(html).toContain('<b>2 SEC filings</b><strong class="issue-tokens">200 total input tokens</strong>');
+  expect(html).toContain('<b>2 SEC filings</b><span class="issue-tokens">200 input tokens</span>');
   expect(html).toContain("&lt;script&gt;");
   expect(html).not.toContain("<script>");
   expect(html).toContain("<q>AI costs rose</q>");

@@ -26,8 +26,7 @@ export function describe(input: Input) {
 }
 
 export function issueTokens({ analysis, editor }: Usage) {
-  const input = editor ? totalInput(analysis, editor) : analysis;
-  return `${input.estimated ? "≈ " : ""}${count(input.tokens)} ${editor ? "total" : "analysis"} input tokens`;
+  return describe(editor ? totalInput(analysis, editor) : analysis);
 }
 
 export function byIssuer(rows: FilingSize[]) {

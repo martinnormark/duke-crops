@@ -24,9 +24,10 @@ test("the archive keeps stable URLs, leads with new issues and links back home",
     expect(publish(dir, "first", site)).toBe(first);
     const index = read("index.html");
     expect(index).toContain("2 issues");
+    expect(index).not.toContain('class="meter"');
     expect(
       index.match(
-        /<small class="metadata">.*Today.*3 SEC filings.*2,117,362 analysis input tokens.*<\/small>/g,
+        /<small class="metadata">.*Today.*3 SEC filings.*<span>2,117,362 input tokens<\/span>.*<\/small>/g,
       ),
     ).toHaveLength(2);
     expect(index).toContain("<h1>Second</h1>");
