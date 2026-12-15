@@ -1,0 +1,92 @@
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// The newspaper renderer already escapes these fields. Only accept text nodes.
+function summary(html: string) {
+  function field(re: RegExp) {
+    const value = html.match(re)?.[1];
+    if (!value)
+      throw new Error("Expected a generated Crop Report newspaper.html");
+    return value;
+  }
+  return {
+    headline: field(/<h1>([^<]+)<\/h1>/),
+    deck: field(/<\/h1>\s*<p>([^<]+)<\/p>/),
+    section: field(/The lead &nbsp; \/ &nbsp; ([^<]+)</),
+    date: field(/class="strip label"><span>([^<]+)</),
+    count: field(/<span>(\d+ SEC filings?)<\/span>/),
+  };
+}
+
+export function publish(run: string, slug: string, root = "docs") {
+  if (!slugPattern.test(slug))
+    throw new Error("Use a lowercase hyphenated slug");
+  const source = readFileSync(join(run, "newspaper.html"), "utf8");
+  summary(source);
+  const dir = join(root, "issues");
+  mkdirSync(dir, { recursive: true });
+  const archive = readdirSync(dir).filter((name) =>
+    /^\d+-[a-z0-9-]+\.html$/.test(name),
+  );
+  const existing = archive.find(
+    (name) => name.replace(/^\d+-/, "") === slug + ".html",
+  );
+  const number = Math.max(0, ...archive.map((name) => parseInt(name))) + 1;
+  const file = existing ?? `${String(number).padStart(3, "0")}-${slug}.html`;
+  const page = source.replace(
+    "<header>",
+    '<header><nav style="margin-bottom:10px"><a href="../index.html">← All issues</a></nav>',
+  );
+  writeFileSync(join(dir, file), page);
+  if (!existing) archive.push(file);
+  const issues = archive
+    .sort((a, b) => parseInt(b) - parseInt(a))
+    .map((name, i) => {
+      const { headline, deck, section, date, count } = summary(
+        readFileSync(join(dir, name), "utf8"),
+      );
+      const heading = i ? "h2" : "h1";
+      return `<a href="issues/${name}" class="${i ? "item" : "lead"}">
+      <div><div class="label">No. ${name.split("-")[0]} &nbsp; / &nbsp; ${section}</div>
+      <${heading}>${headline}</${heading}><p>${deck}</p>
+      <small>${date} · ${count}</small><b class="label">Read issue →</b></div>
+${i ? "" : '<img src="brokers.webp" width="900" height="600" alt="Two brokers examining an orange">'}
+    </a>`;
+    });
+  const asset = (name: string) => readFileSync(new URL(name, import.meta.url));
+  writeFileSync(join(root, "brokers.webp"), asset("./brokers.webp"));
+  writeFileSync(join(root, ".nojekyll"), "");
+  writeFileSync(
+    join(root, "index.html"),
+    `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crop Report — SEC filing comparisons</title>
+<style>${asset("./newspaper.css")}
+main a {font:inherit;color:inherit;text-decoration:none}
+main a:is(:hover,:focus) :is(h1,h2) {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
+main a:hover,main a:focus {color:inherit}
+.archive {display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0;gap:32px 0}
+.item {padding:0 24px;border-left:1px solid var(--rule)}
+.item:nth-child(3n+1){padding-left:0;border:0}
+.item h2 {font-size:clamp(28px,2.7vw,36px)}
+.item p {font-size:18px}
+@media(max-width:760px){.archive{display:block;margin:0}.item{display:block;border:0;border-bottom:1px solid var(--rule);padding:24px 0}}
+</style></head>
+<body><header>
+<div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
+<div class="strip label"><span>SEC filing comparisons</span><span>◆ &nbsp; Duke Crops &nbsp; ◆</span><span>${issues.length} issue${issues.length === 1 ? "" : "s"}</span></div>
+</header><main>${issues.shift()}<div class="archive">${issues.join("\n")}</div></main>
+<footer>THE CROP REPORT &nbsp; ◆ &nbsp; Based on public SEC filings · Edited with SubQ Savant · <a href="https://github.com/martinnormark/duke-crops">Source &amp; methodology</a></footer>
+</body></html>`,
+  );
+  return join(dir, file);
+}
+
+if (import.meta.main) {
+  const [, , run, slug] = process.argv;
+  if (!run || !slug) throw new Error("Usage: bun run issue RUN_DIRECTORY SLUG");
+  console.log("Prepared", publish(run, slug), "and docs/index.html");
+}

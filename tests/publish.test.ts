@@ -1,0 +1,33 @@
+import { expect, test } from "bun:test";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { publish } from "../src/publish";
+
+test("the archive keeps stable URLs, leads with new issues and links back home", () => {
+  const dir = mkdtempSync(join(tmpdir(), "crop-report-"));
+  const site = join(dir, "docs");
+  const read = (name: string) => readFileSync(join(site, name), "utf8");
+  try {
+    const draft = (title: string) =>
+      writeFileSync(
+        join(dir, "newspaper.html"),
+        `<header><div class="strip label"><span>Today</span><span>3 SEC filings</span></div></header>
+    <div>The lead &nbsp; / &nbsp; Markets</div><h1>${title}</h1><p>Deck</p>`,
+      );
+    draft("First");
+    expect(() => publish(dir, "../escape", site)).toThrow();
+    const first = publish(dir, "first", site);
+    draft("Second");
+    publish(dir, "second", site);
+    draft("Revised &amp; checked");
+    expect(publish(dir, "first", site)).toBe(first);
+    const index = read("index.html");
+    expect(index).toContain("2 issues");
+    expect(index).toContain("<h1>Second</h1>");
+    expect(index).toContain("<h2>Revised &amp; checked</h2>");
+    expect(read("issues/001-first.html")).toContain('href="../index.html"');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -1,5 +1,7 @@
 # duke-crops
 
+[Read The Crop Report](https://martinnormark.github.io/duke-crops/) · [Create and publish an issue](#create-and-publish-an-issue)
+
 Put a whole set of SEC filings into **one** model request and ask what only shows across all of them: what a company stopped saying, which risks appeared, disappeared or came true, where peers contradict each other, who is silent on what everyone else discloses.
 
 No chunking, no retrieval, no index. The filings come straight from EDGAR, go complete into a single [Subquadratic Savant](https://subq.ai) request (4M-token context), and every quote in the answer is then looked up in the filing it cites, without a model.
@@ -12,6 +14,56 @@ export SUBQ_API_KEY=...                            # https://console.subq.ai
 # ten banks, latest 10-K each: common risks, conflicts, outliers (2.1M tokens)
 bun run src/cli.ts peer-risks --tickers JPM,BAC,C,WFC,GS,MS,USB,PNC,TFC,COF --forms 10-K --per 1
 ```
+
+## Create and publish an issue
+
+**1. Generate a draft.** Install Bun and run the setup above through the two
+exports. From the repository root, add `--newspaper` to any preset and choose
+a fresh output directory. For example, to compare airline fuel costs, run
+
+```bash
+bun run src/cli.ts topic --tickers DAL,UAL,AAL --forms 10-Q --per 2 \
+  --topic "Fuel costs, hedging and pricing power" --newspaper --out runs/airline-fuel
+```
+
+The usual analysis runs first. A second billed SubQ request edits the comparison
+and filing index into a newspaper using the same model and effort. The original
+answer and checks remain available if editing fails. `editor.json` contains the
+editorial draft and separate usage details. Dry runs skip both calls.
+
+**2. Review locally.** Open `runs/airline-fuel/newspaper.html` in a browser.
+Check each figure, interpretation and source link against the filings. Correct
+the HTML before publishing, keeping its markup intact. The renderer rejects
+unknown accessions and drops ledger rows whose quoted text fails normalized
+matching in the cited filing. It cannot verify the surrounding claims.
+The chart counts a literal phrase in the packed documents by issuer or, for one
+issuer, filing date. It disappears if there are no matches.
+
+**3. Add it to the archive.** Run this from an up-to-date checkout of main.
+
+```bash
+bun run issue runs/airline-fuel airline-fuel
+```
+
+The second argument is a lowercase URL slug. A new slug gets the next issue
+number and the lead spot on the home page. Reusing a slug **replaces that
+issue** at the same address. Open `docs/index.html` locally and check the new
+link and the return link. This step makes no API calls.
+
+**4. Publish to GitHub Pages.** Review the staged files, then commit and push.
+
+```bash
+git add docs/
+git diff --cached --stat
+git commit -m "Publish the airline fuel issue"
+git push origin main
+```
+
+GitHub Pages serves `main` → `/docs`. Once the Pages build finishes in
+[Actions](https://github.com/martinnormark/duke-crops/actions), check the
+[live front page](https://martinnormark.github.io/duke-crops/). For a fork,
+select **Settings → Pages → Deploy from a branch → main → /docs** once.
+Keep `.env`, the EDGAR cache and run directories out of the published site.
 
 ## Why one request
 
@@ -59,7 +111,7 @@ bun run src/cli.ts history --tickers BA --forms 10-K,10-Q,8-K --since 2019-01-01
 bun run src/cli.ts peer-risks --tickers AAPL,MSFT,NVDA --forms 10-K --per 1 --dry-run
 ```
 
-Options: `--per N` (latest N filings per company and form), `--since` / `--until`, `--budget` (default 3,000,000 input tokens; the oldest filings are dropped first and listed in the manifest), `--effort low|high|max`, `--dry-run`, `--out DIR`. `bun run src/cli.ts` prints them all.
+Options: `--per N` (latest N filings per company and form), `--since` / `--until`, `--budget` (default 3,000,000 input tokens; the oldest filings are dropped first and listed in the manifest), `--effort low|high|max`, `--dry-run`, `--newspaper`, `--out DIR`. `bun run src/cli.ts` prints them all.
 
 Each run writes a folder: `manifest.json` (every filing kept or dropped, with its size), `task.md` (the question), `answer.md`, `result.json` (tokens, timings, price, checks).
 
@@ -176,27 +228,3 @@ bunx tsc --noEmit
 ```
 
 MIT. Built for the [Contextmaxxing Competition](https://subq.ai/contextmax). From the people behind Wall Street Dukes.
-
-## Publish a newspaper
-
-Set `SEC_USER_AGENT` and `SUBQ_API_KEY` as shown in `.env.example`. Add
-`--newspaper` to any preset, for example
-
-```bash
-bun run src/cli.ts peer-risks --tickers AMD,NVDA,INTC --forms 10-K --per 1 --newspaper
-```
-
-Open the run's `newspaper.html` directly or serve it as a static file. The
-illustration and styles are embedded. Only following an SEC link needs a network
-connection. Share just the HTML, keeping the other run files private.
-
-After the usual analysis, a second billed SubQ request edits the comparison and
-filing index into *The Crop Report*. It uses the same model and effort. The
-original answer and checks remain available if editing fails. `editor.json`
-contains the editorial draft and separate usage details. Dry runs skip both calls.
-
-The chart counts a literal phrase in the packed documents by issuer or, for one
-issuer, filing date. It disappears if there are no matches. The renderer rejects
-unknown accessions and drops ledger rows whose quoted text fails normalized
-matching in the cited filing. Review the story, figures, interpretations and
-source attribution before publishing. Text matching alone cannot verify them.

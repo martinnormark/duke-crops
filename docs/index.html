@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crop Report — SEC filing comparisons</title>
+<style>:root {
+  --ink: #1e201c;
+  --accent: #aa3914;
+  --rule: #a9a599;
+  color: var(--ink);
+  background: #f9f6ec;
+  font:
+    19px/1.48 Georgia,
+    "Times New Roman",
+    serif;
+  overflow-wrap: anywhere;
+}
+body {
+  width: 91%;
+  max-width: 1200px;
+  margin: 24px auto 42px;
+}
+.mast,
+.strip,
+.refs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mast {
+  text-align: center;
+  padding: 14px 0 20px;
+  border-top: 5px solid;
+}
+.mast strong {
+  font:
+    bold min(8.7vw, 114px)/1 "Times New Roman",
+    serif;
+  letter-spacing: -0.058em;
+}
+.mast em {
+  font-size: clamp(14px, 1.4vw, 19px);
+  line-height: 1.2;
+  width: 15%;
+}
+.label,
+thead,
+footer {
+  font:
+    700 12px/1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.strip {
+  border-block: 1px solid;
+  border-bottom: 4px double;
+  padding: 9px 0;
+  color: inherit;
+  letter-spacing: 0.09em;
+}
+.strip span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 3%;
+  padding: clamp(24px, 3vw, 46px) 0;
+  border-bottom: 3px solid;
+}
+img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+h1,
+h2,
+caption {
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  margin: 14px 0;
+}
+h1 {
+  font-size: clamp(42px, 5.25vw, 72px);
+  line-height: 0.98;
+}
+h2,
+caption {
+  font-size: clamp(30px, 3vw, 42px);
+}
+p {
+  margin: 12px 0;
+  text-wrap: pretty;
+}
+.lead p {
+  font-size: clamp(20px, 1.85vw, 26px);
+  line-height: 1.3;
+  font-style: italic;
+  margin: 20px 0 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  margin: 30px 0;
+  gap: 4%;
+}
+article section + section,
+aside section {
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+  padding-top: 12px;
+}
+article section:first-of-type p:first-letter {
+  float: left;
+  font-size: 4em;
+  line-height: 0.8;
+  padding: 0.07em 0.07em 0 0;
+  color: var(--accent);
+}
+.refs {
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  justify-content: start;
+  margin-top: 18px;
+}
+a,
+small {
+  font:
+    13px/1.45 Arial,
+    sans-serif;
+  color: #565449;
+}
+a {
+  text-underline-offset: 3px;
+  font-weight: bold;
+}
+a:hover,
+a:focus {
+  color: var(--accent);
+}
+aside {
+  border-left: 1px solid var(--rule);
+  padding-left: 9%;
+}
+figure {
+  margin: 0;
+}
+small {
+  display: block;
+  margin: 12px 0;
+}
+.bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: bold 14px/2.2 monospace;
+}
+.bar span {
+  flex: 1;
+  background: #e8e4d7;
+}
+.bar i {
+  display: block;
+  height: 12px;
+  background: var(--ink);
+}
+.bar:first-of-type i {
+  background: var(--accent);
+}
+.bet {
+  border-top: 4px double;
+  padding-top: 20px;
+}
+.bet h2 {
+  font-size: 26px;
+  font-style: italic;
+}
+.bet p {
+  margin-bottom: 22px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 17px;
+}
+caption {
+  border-top: 3px solid;
+  padding-top: 20px;
+  font-weight: bold;
+  text-align: left;
+}
+th,
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+th:first-child {
+  width: 21%;
+  padding-left: 0;
+}
+q {
+  display: block;
+  font-style: italic;
+  color: #575246;
+  margin-top: 6px;
+}
+footer {
+  color: inherit;
+  text-transform: none;
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  padding-top: 12px;
+  border-top: 4px double;
+}
+@media (max-width: 760px) {
+  .mast em,
+  .strip span:nth-child(2) {
+    display: none;
+  }
+  .mast strong {
+    font-size: 12.3vw;
+    margin: auto;
+  }
+  .strip {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .columns,
+  .lead {
+    display: block;
+  }
+  img {
+    display: block;
+    margin: 24px auto 0;
+    max-width: 440px;
+  }
+  aside {
+    border: none;
+    padding: 24px 0 0;
+    border-top: 3px solid;
+    margin-top: 24px;
+  }
+  th:first-child {
+    width: 30%;
+  }
+  body {
+    margin-top: 14px;
+  }
+}
+@media print {
+  :root {
+    background: white;
+    font-size: 11pt;
+  }
+  body {
+    width: 100%;
+    margin: 0;
+  }
+  h1 {
+    font-size: 30pt;
+  }
+  tr,
+  figure,
+  .bet,
+  .lead,
+  article section {
+    break-inside: avoid;
+  }
+  .bar i {
+    print-color-adjust: exact;
+  }
+}
+
+main a {font:inherit;color:inherit;text-decoration:none}
+main a:is(:hover,:focus) :is(h1,h2) {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.1em}
+main a:hover,main a:focus {color:inherit}
+.archive {display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0;gap:32px 0}
+.item {padding:0 24px;border-left:1px solid var(--rule)}
+.item:nth-child(3n+1){padding-left:0;border:0}
+.item h2 {font-size:clamp(28px,2.7vw,36px)}
+.item p {font-size:18px}
+@media(max-width:760px){.archive{display:block;margin:0}.item{display:block;border:0;border-bottom:1px solid var(--rule);padding:24px 0}}
+</style></head>
+<body><header>
+<div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
+<div class="strip label"><span>SEC filing comparisons</span><span>◆ &nbsp; Duke Crops &nbsp; ◆</span><span>3 issues</span></div>
+</header><main><a href="issues/003-retail-tariffs.html" class="lead">
+      <div><div class="label">No. 003 &nbsp; / &nbsp; Retail Tariffs</div>
+      <h1>Retail’s best customer sent a refund</h1><p>Tariff repayments lifted Target’s nine-month gross margin by 1.6 percentage points. How much of that improvement can shopkeepers repeat?</p>
+      <small>Tuesday, December 15, 2026 · 30 SEC filings</small><b class="label">Read issue →</b></div>
+<img src="brokers.webp" width="900" height="600" alt="Two brokers examining an orange">
+    </a><div class="archive"><a href="issues/002-apple-card.html" class="item">
+      <div><div class="label">No. 002 &nbsp; / &nbsp; Consumer credit</div>
+      <h2>Apple Card changes hands on paper first</h2><p>Goldman Sachs cut reserves while JPMorgan set money aside for the same card portfolio. Both moves came before the expected closing.</p>
+      <small>Tuesday, December 15, 2026 · 10 SEC filings</small><b class="label">Read issue →</b></div>
+
+    </a>
+<a href="issues/001-ai-capex.html" class="item">
+      <div><div class="label">No. 001 &nbsp; / &nbsp; Capital Spending</div>
+      <h2>AI Capex Soars While Server Lifetimes Diverge</h2><p>Five hyperscalers are pouring billions into AI infrastructure, yet their depreciation schedules move in opposite directions, changing how the same spending hits earnings.</p>
+      <small>Monday, December 14, 2026 · 30 SEC filings</small><b class="label">Read issue →</b></div>
+
+    </a></div></main>
+<footer>THE CROP REPORT &nbsp; ◆ &nbsp; Based on public SEC filings · Edited with SubQ Savant · <a href="https://github.com/martinnormark/duke-crops">Source &amp; methodology</a></footer>
+</body></html>
