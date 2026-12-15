@@ -1,6 +1,6 @@
 # duke-crops
 
-[Read The Crop Report](https://martinnormark.github.io/duke-crops/) · [Create and publish an issue](#create-and-publish-an-issue)
+[Read The Crop Report](https://martinnormark.github.io/duke-crops/) · [Create and publish an issue](#create-and-publish-an-issue) · [Twelve sector studies inspired by FinanceBench](examples/financebench/README.md)
 
 Put a whole set of SEC filings into **one** model request and ask what only shows across all of them: what a company stopped saying, which risks appeared, disappeared or came true, where peers contradict each other, who is silent on what everyone else discloses.
 
