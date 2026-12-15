@@ -1,6 +1,6 @@
 # duke-crops
 
-[Read The Crop Report](https://martinnormark.github.io/duke-crops/) · [Create and publish an issue](#create-and-publish-an-issue) · [Twelve sector studies inspired by FinanceBench](examples/financebench/README.md)
+[Read The Crop Report](https://martinnormark.github.io/duke-crops/) · [Create and publish an issue](#create-and-publish-an-issue) · [Run a batch](#run-a-batch) · [FinanceBench studies](examples/financebench/README.md)
 
 Put a whole set of SEC filings into **one** model request and ask what only shows across all of them: what a company stopped saying, which risks appeared, disappeared or came true, where peers contradict each other, who is silent on what everyone else discloses.
 
@@ -14,6 +14,25 @@ export SUBQ_API_KEY=...                            # https://console.subq.ai
 # ten banks, latest 10-K each: common risks, conflicts, outliers (2.1M tokens)
 bun run src/cli.ts peer-risks --tickers JPM,BAC,C,WFC,GS,MS,USB,PNC,TFC,COF --forms 10-K --per 1
 ```
+
+## Run a batch
+
+Start with the [12 sector questions and peer groups](examples/financebench/plan.json).
+After setup above, run one study from the repository root.
+
+```bash
+# Preview the filings and estimated tokens. No SubQ calls.
+bun run batch examples/financebench/plan.json demo-2026 --only bank-liquidity --until 2026-12-15
+
+# Repeat with --generate to request the analysis and newspaper draft.
+bun run batch examples/financebench/plan.json demo-2026 --only bank-liquidity --until 2026-12-15 --generate
+```
+
+Open `runs/batch/demo-2026/bank-liquidity/draft/newspaper.html`.
+Omit `--only bank-liquidity` to process the entire plan sequentially.
+Use a fresh batch name and cutoff for a new quarter. Generation stops at local drafts.
+
+**[Batch guide](examples/financebench/BATCH.md)** covers writing questions, sizing each study for 2–3 million input tokens, recovering from failures, checking evidence and publishing reviewed issues.
 
 ## Create and publish an issue
 

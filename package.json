@@ -7,6 +7,7 @@
   "bin": { "duke-crops": "./src/cli.ts" },
   "scripts": {
     "issue": "bun run ./src/publish.ts",
+    "batch": "bun run ./src/batch.ts",
     "start": "bun run ./src/cli.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
