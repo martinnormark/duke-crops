@@ -103,7 +103,7 @@ main a:hover,main a:focus {color:inherit}
 <div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
 <div class="strip label"><span>SEC filing comparisons</span><span>◆ &nbsp; Duke Crops &nbsp; ◆</span><span>${issues.length} issue${issues.length === 1 ? "" : "s"}</span></div>
 </header><main>${issues.shift()}<div class="archive">${issues.join("\n")}</div></main>
-<footer>THE CROP REPORT &nbsp; ◆ &nbsp; Based on public SEC filings · Edited with SubQ Savant · <a href="https://github.com/martinnormark/duke-crops">Source &amp; methodology</a></footer>
+<footer>THE CROP REPORT &nbsp; ◆ &nbsp; Based on public SEC filings · AI-assisted reporting · <a href="https://github.com/martinnormark/duke-crops">Source &amp; methodology</a></footer>
 </body></html>`,
   );
   return join(dir, file);

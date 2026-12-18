@@ -42,7 +42,7 @@ type Edition = {
   headline: string;
   deck: string;
   term: string;
-  story: { title: string; body: string; sources: string[] }[];
+  story: { title: string; body: string; sources: string[]; news?: { label: string; url: string }[] }[];
   caseFor: string;
   caseAgainst: string;
   watch: string;
@@ -82,7 +82,11 @@ export function parseEdition(
         nonempty(p.body) &&
         Array.isArray(p.sources) &&
         p.sources.length &&
-        p.sources.every((id) => ids.has(id)),
+        p.sources.every((id) => ids.has(id)) &&
+        (p.news === undefined || (Array.isArray(p.news) && p.news.every(
+          (link) => link && nonempty(link.label) && nonempty(link.url) &&
+            URL.canParse(link.url) && new URL(link.url).protocol === "https:",
+        ))),
     ) ||
     !Array.isArray(data.ledger) ||
     !data.ledger.length ||

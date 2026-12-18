@@ -162,3 +162,17 @@ test("wrong-filing quotes are excluded and unknown sources fail closed", () => {
   );
   expect(() => newspaper("{}", filings, "model", usage)).toThrow();
 });
+
+test("topic issues escape art and news, reject unsafe links and distinguish direct reporting", () => {
+  const render = (url: string) => newspaper(JSON.stringify({
+    ...copy,
+    story: [{ ...copy.story[0], news: [{ label: "News & Co.", url }] }],
+  }), [filing("A", id, "AI costs rose")], "Codex", null,
+  { webp: Buffer.from("abc"), alt: 'Rack "A"' });
+  expect(() => render("javascript:alert(1)")).toThrow();
+  const { html } = render("https://example.org/article");
+  expect(html).toContain('href="https://example.org/article">News &amp; Co.');
+  expect(html).toContain('alt="Rack &quot;A&quot;" src="data:image/webp;base64,YWJj"');
+  expect(html).toContain("filing tokens");
+  expect(html).not.toContain("One analysis request");
+});

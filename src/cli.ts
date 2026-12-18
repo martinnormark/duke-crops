@@ -207,6 +207,7 @@ async function main(): Promise<void> {
     )
   );
   writeFileSync(path.join(out, "task.md"), task);
+  writeFileSync(path.join(out, "refs.json"), JSON.stringify(kept.map(f => f.ref)));
   if (values["dry-run"]) {
     writeFileSync(path.join(out, "prompt.txt"), user);
     log(`dry run, prompt in ${out}/prompt.txt`);

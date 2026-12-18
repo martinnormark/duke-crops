@@ -36,6 +36,15 @@ Use a fresh batch name and cutoff for a new quarter. Generation stops at local d
 
 ## Create and publish an issue
 
+In Codex, call `$crop-report Find a timely question using Parallel AI and publish the next issue after review.`
+For a preview, specify `draft only`. Set `PARALLEL_API_KEY` and `SEC_USER_AGENT` in .env.
+The [topic skill](.agents/skills/crop-report/SKILL.md) supports direct reporting from packed filings or a Savant draft with `SUBQ_API_KEY`.
+It requires a custom WebP illustration, linked news, and two independent approvals.
+Edit the [writing guide](.agents/skills/crop-report/references/writing.md) and
+[evidence guide](.agents/skills/crop-report/references/evidence.md) to change what reviewers check.
+The manual commands below do not run the reviewers.
+
+
 **1. Generate a draft.** Install Bun and run the setup above through the two
 exports. From the repository root, add `--newspaper` to any preset and choose
 a fresh output directory. For example, to compare airline fuel costs, run

@@ -46,7 +46,8 @@ export function newspaper(
   content: string,
   filings: PackedFiling[],
   model: string,
-  usage: Usage,
+  usage: Usage | null,
+  cover?: { webp: Buffer; alt: string },
 ) {
   const e = parseEdition(content, filings);
   const byId = new Map(filings.map((f) => [f.ref.accession, f]));
@@ -76,10 +77,11 @@ export function newspaper(
     timeZone: "UTC",
   });
   const css = readFileSync(new URL("./newspaper.css", import.meta.url), "utf8");
-  const art = readFileSync(
+  const art = cover?.webp.toString("base64") ?? readFileSync(
     new URL("./brokers.webp", import.meta.url),
     "base64",
   );
+  const size = filings.reduce((sum, f) => sum + f.tokens, 0);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,22 +89,25 @@ export function newspaper(
 <body>
 <header>
   <div class="mast"><em>“A dollar says<br>you missed it.”</em><strong>The Crop Report</strong><em>Philadelphia<br>Price one dollar</em></div>
-  <div class="strip label"><span>${date}</span><b>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</b><span class="issue-tokens">${issueTokens(usage)}</span></div>
+  <div class="strip label"><span>${date}</span><b>${filings.length} SEC filing${filings.length === 1 ? "" : "s"}</b><span class="issue-tokens">${usage ? issueTokens(usage) : `≈ ${size.toLocaleString("en-US")} filing tokens`}</span></div>
 </header>
 <main>
 <section class="lead">
   <div><div class="label">The lead &nbsp; / &nbsp; ${escape(e.section)}</div>
   <h1>${escape(e.headline)}</h1><p>${escape(e.deck)}</p></div>
-  <img width="900" height="600" alt="Two brokers examining an orange under a magnifier" src="data:image/webp;base64,${art}">
+  <img width="900" height="600" alt="${escape(cover?.alt ?? "Two brokers examining an orange under a magnifier")}" src="data:image/webp;base64,${art}">
 </section>
-${contextPanel(usage, filings.map(f => ({ ticker: f.ref.ticker, tokens: f.tokens })))}
+${usage ? contextPanel(usage, filings.map(f => ({ ticker: f.ref.ticker, tokens: f.tokens }))) :
+  `<section class="refs" data-input="${size}" data-estimated="true"><small>Source material · SEC filings and news found with Parallel AI. Token estimate covers filing text only.</small></section>`}
 <div class="columns">
 <article>
   <div class="label">From the trading floor</div>
   ${e.story
     .map(
       (p) => `<section><h2>${escape(p.title)}</h2><p>${escape(p.body)}</p>
-  <div class="refs">${p.sources.map(cite).join("")}</div></section>`,
+  <div class="refs">${p.sources.map(cite).join("")}${(p.news ?? []).map(
+    ({ label, url }) => `<a href="${escape(url)}">${escape(label)} ↗</a>`,
+  ).join("")}</div></section>`,
     )
     .join("")}
 </article>
