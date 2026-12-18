@@ -68,12 +68,13 @@ export function publish(run: string, slug: string, root = "docs") {
           alt = image[1] ?? "";
         }
       }
+      const duration = html.match(/<audio\b[^>]*data-duration="(\d+:[0-5]\d)"/)?.[1];
       const heading = i ? "h2" : "h1";
       return `<a href="issues/${name}" class="${i ? "item" : "lead"}">
       <div><div class="label">No. ${name.split("-")[0]} &nbsp; / &nbsp; ${section}</div>
       <${heading}>${headline}</${heading}><p>${deck}</p>
       <small class="metadata"><span>${date}</span> <span>${count}</span> <span>${tokens}</span></small>
-      <b class="label">Read issue →</b></div>
+      <b class="label">${duration ? `▶ Read or listen · ${duration}` : "Read issue"} →</b></div>
 ${i ? "" : `<img src="brokers.webp" width="900" height="600" alt="${alt}">`}
     </a>`;
     });
