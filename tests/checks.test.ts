@@ -174,5 +174,7 @@ test("topic issues escape art and news, reject unsafe links and distinguish dire
   expect(html).toContain('href="https://example.org/article">News &amp; Co.');
   expect(html).toContain('alt="Rack &quot;A&quot;" src="data:image/webp;base64,YWJj"');
   expect(html).toContain("filing tokens");
+  expect(html).toContain("SEC filings retrieved from EDGAR");
+  expect(html).not.toContain("Parallel AI");
   expect(html).not.toContain("One analysis request");
 });

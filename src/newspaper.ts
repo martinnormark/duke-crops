@@ -98,7 +98,7 @@ export function newspaper(
   <img width="900" height="600" alt="${escape(cover?.alt ?? "Two brokers examining an orange under a magnifier")}" src="data:image/webp;base64,${art}">
 </section>
 ${usage ? contextPanel(usage, filings.map(f => ({ ticker: f.ref.ticker, tokens: f.tokens }))) :
-  `<section class="refs" data-input="${size}" data-estimated="true"><small>Source material · SEC filings and news found with Parallel AI. Token estimate covers filing text only.</small></section>`}
+  `<section class="refs" data-input="${size}" data-estimated="true"><small>Source material · SEC filings retrieved from EDGAR and linked reporting. Token estimate covers filing text only.</small></section>`}
 <div class="columns">
 <article>
   <div class="label">From the trading floor</div>

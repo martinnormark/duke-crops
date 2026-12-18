@@ -37,8 +37,12 @@ Use a fresh batch name and cutoff for a new quarter. Generation stops at local d
 ## Create and publish an issue
 
 In Codex, call `$crop-report Find a timely question using Parallel AI and publish the next issue after review.`
-For a preview, specify `draft only`. Set `PARALLEL_API_KEY` and `SEC_USER_AGENT` in .env.
-The [topic skill](.agents/skills/crop-report/SKILL.md) supports direct reporting from packed filings or a Savant draft with `SUBQ_API_KEY`.
+For a preview, specify `draft only`. Set `SEC_USER_AGENT` in .env for the CLI’s EDGAR fetch.
+Parallel AI (`PARALLEL_API_KEY`) only proposes topics and angles. Supply a specific question to skip discovery.
+Every issue uses the CLI to fetch and pack filings. Verify news and market data directly with the publisher or exchange.
+The [topic skill](.agents/skills/crop-report/SKILL.md) targets **2–3 million input tokens in one SubQ Savant analysis** (`SUBQ_API_KEY`).
+It starts with a 2.72M filing budget, checks the retained filings in a dry run and expands relevant history or peers as needed.
+Verify actual analysis usage in `result.json` under `call.promptTokens`. The editorial pass is separate. Direct reporting is opt-in.
 It requires a custom WebP illustration, linked news, and two independent approvals.
 Edit the [writing guide](.agents/skills/crop-report/references/writing.md) and
 [evidence guide](.agents/skills/crop-report/references/evidence.md) to change what reviewers check.
